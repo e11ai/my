@@ -1,0 +1,732 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lobster', cursive;
+  color: #fff;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  background: linear-gradient(180deg, #86bff6 0%, #9fd0ff 70%, #eaf4ff 100%);
+  min-height: 520px;
+  margin-bottom: -1px; /* убираем шов */
+}
+
+.hero-wrap{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-img img{
+  width: 360px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.18));
+}
+
+.hero-text{
+  text-align: center;
+  margin-right: 40px;
+}
+
+.hero-text h1,
+.hero-text h2{
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 400;
+  text-shadow: 0 10px 20px rgba(0,0,0,.18);
+}
+
+.hero-text h2{ margin-top: 12px; }
+
+/* =========================
+   INVITE
+========================= */
+.section-invite{
+  background: linear-gradient(180deg, #eaf4ff 0%, #ffffff 45%);
+  padding: 70px 0 90px;
+}
+
+.invite-wrap{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.invite-img img{
+  width: 430px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.18));
+}
+
+.invite-text{
+  max-width: 520px;
+  text-align: center;
+}
+
+.invite-text p{
+  color: #2f8ad6;
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+/* =========================
+   DATE + LOCATION
+========================= */
+.date-location{
+  background: #8fbff2;
+  padding: 230px 0 220px;      /* больше синего сверху */
+  position: relative;
+  overflow: hidden;
+}
+
+/* плавный стык сверху с белой invite */
+.date-location::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:0;
+  height: 140px;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0) 100%);
+  pointer-events:none;
+  z-index: 0;
+}
+
+/* контейнеры секции */
+.date-location .date,
+.date-location .date-location-img,
+.date-location .location{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* верхний блок: день/время */
+.date{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-top: 10px;            /* чтобы было выше */
+  padding-bottom: 40px;
+
+  text-align: center;
+  color: rgba(255,255,255,.95);
+}
+
+.date-col{ width: 40%; }
+
+.date-line{
+  width: 3px;
+  height: 100px;
+  background: rgba(255,255,255,.75);
+  border-radius: 999px;
+  margin: 0 auto;
+}
+
+.date-col p{
+  font-size: 24px;
+  line-height: 1.25;
+  text-shadow: 0 10px 20px rgba(0,0,0,.10);
+}
+
+/* сидящий босс (у картинки уже есть белое пятно) */
+.date-location-img{
+  min-height: 320px;
+  margin-top: 10px;
+}
+
+.date-location-img img{
+  position: absolute;
+  right: 140px;
+  top: 20px;
+  width: 400px;
+  height: auto;
+  display:block;
+  z-index: 1;
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.18));
+}
+
+
+.location{
+  margin-top: 150px;  /* оставляем твоё */
+  min-height: 280px;  /* оставляем твоё */
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;          /* ✅ расстояние между картинкой и текстом */
+
+  position: relative;
+  z-index: 2;
+}
+
+/* блок картинки слева */
+.location-img{
+  flex: 0 0 auto;
+}
+
+.location-img img{
+  width: 430px;       /* оставляем твоё значение */
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.18));
+}
+
+/* текст справа */
+.location-wrap{
+  margin-left: 0;                 /* ✅ больше не нужно auto */
+  width: min(520px, 100%);
+  padding-top: 120px;             /* оставляем твоё */
+  text-align: center;
+      font-size: 24px;
+
+  color: rgba(255,255,255,.95);
+  position: relative;
+  z-index: 3;
+}
+
+/* кнопка */
+.btn-map{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 24px;
+  padding: 14px 34px;
+
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  color: #7bb3ec;
+  text-decoration: none;
+
+  font-size: 26px;
+  font-weight: 400;
+
+  box-shadow: 0 14px 26px rgba(0,0,0,.10);
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn-map:hover{
+  transform: translateY(1px);
+  filter: brightness(.98);
+}
+
+
+.hosts{
+  position: relative;
+  background: #fff;
+  padding: 140px 0 120px;  /* как на картинке — много воздуха */
+  overflow: hidden;
+}
+
+/* плавное переливание сверху (стык с синим блоком) */
+.hosts::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:0;
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    #8fbff2 0%,          /* тот же синий что в date-location */
+    rgba(143,191,242,0) 100%
+  );
+  pointer-events:none;
+}
+
+.hosts-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hosts-title{
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 400;
+  color: #7bb3ec;
+}
+
+.hosts-names{
+  margin-top: 90px;
+  font-size: 86px;
+  line-height: 1;
+  font-weight: 400;
+  color: #7bb3ec;
+}
+
+/* линия — звёздочка — линия */
+.hosts-divider{
+  margin-top: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.hosts-line{
+  width: 460px;
+  height: 2px;
+  background: rgba(123,179,236,.75);
+  border-radius: 999px;
+}
+
+.hosts-star{
+  font-size: 42px;
+  line-height: 1;
+  color: rgba(123,179,236,.9);
+}
+
+/* =========================
+   RSVP FORM
+========================= */
+.rsvp{
+  position: relative;
+  background: #8fbff2;
+  padding: 160px 0 140px;
+  overflow: hidden;
+}
+
+/* переливание сверху из белого (предыдущая секция белая) */
+.rsvp::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:0;
+  height: 160px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    rgba(255,255,255,0) 100%
+  );
+  pointer-events:none;
+  z-index: 0;
+}
+
+.rsvp-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.rsvp-form{
+  width: 620px;
+  max-width: 100%;
+}
+
+/* labels */
+.rsvp-label{
+  display: block;
+  margin: 18px 0 10px;
+  font-size: 22px;
+  color: rgba(255,255,255,.95);
+  text-shadow: 0 10px 18px rgba(0,0,0,.08);
+}
+
+/* inputs */
+.rsvp-input,
+.rsvp-textarea{
+  width: 100%;
+  border: 0;
+  outline: none;
+  border-radius: 16px;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 14px 26px rgba(0,0,0,.08);
+  padding: 18px 22px;
+  font-family: inherit;
+  font-size: 22px;
+  color: rgba(0,0,0,.55);
+}
+
+.rsvp-textarea{
+  min-height: 220px;
+  resize: vertical;
+  padding-top: 18px;
+}
+
+/* placeholder */
+.rsvp-input::placeholder,
+.rsvp-textarea::placeholder{
+  color: rgba(0,0,0,.45);
+}
+
+/* radio row */
+.rsvp-radio-row{
+  display: flex;
+  gap: 42px;
+  align-items: center;
+  margin: 6px 0 10px;
+  flex-wrap: wrap;
+}
+
+.rsvp-radio{
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rsvp-radio input{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-dot{
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.95);
+  border: 2px solid rgba(0,0,0,.25);
+  box-shadow: 0 10px 18px rgba(0,0,0,.08);
+  position: relative;
+}
+
+.rsvp-dot::after{
+  content:"";
+  position:absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: #2f8ad6;
+  opacity: 0;
+}
+
+.rsvp-radio-text{
+  font-size: 22px;
+  color: rgba(255,255,255,.95);
+  text-shadow: 0 10px 18px rgba(0,0,0,.08);
+}
+
+/* checked */
+.rsvp-radio input:checked + .rsvp-dot::after{
+  opacity: 1;
+}
+
+/* submit button */
+.rsvp-btn{
+  width: 100%;
+  margin-top: 34px;
+  border: 0;
+  cursor: pointer;
+
+  padding: 18px 22px;
+  border-radius: 18px;
+
+  background: rgba(255,255,255,.95);
+  color: #7bb3ec;
+
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 400;
+
+  box-shadow: 0 14px 26px rgba(0,0,0,.10);
+  transition: transform .15s ease, filter .15s ease;
+}
+.rsvp-btn:hover{
+  transform: translateY(1px);
+  filter: brightness(.98);
+}
+
+/* success text */
+.rsvp-success{
+  margin-top: 16px;
+  text-align: center;
+  font-size: 20px;
+  color: rgba(255,255,255,.95);
+}
+
+/* hide iframe */
+.rsvp-iframe{
+  display:none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer{
+  position: relative;
+  background: #fff;
+  padding: 170px 0 0;
+  overflow: hidden;
+}
+
+/* переливание сверху из синего (стык с формой) */
+.footer::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:0;
+  height: 180px;
+  background: linear-gradient(
+    180deg,
+    #8fbff2 0%,
+    rgba(143,191,242,0) 100%
+  );
+  pointer-events:none;
+  z-index: 0;
+}
+
+.footer-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-title{
+  font-size: 84px;
+  line-height: 1;
+  font-weight: 400;
+  color: #7bb3ec;
+  margin-bottom: 70px;
+}
+
+.footer-img{
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.footer-img img{
+  width: min(760px, 100%);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 26px rgba(0,0,0,.12));
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px){
+  /* HERO */
+  .hero-wrap{
+    padding: 60px 22px;
+    gap: 16px;
+  }
+
+  .hero-img img{ width: 130px; }
+  .hero-text{ margin-right: 0; }
+
+  .hero-text h1,
+  .hero-text h2{ font-size: 44px; }
+
+  /* INVITE */
+  .section-invite{ padding: 46px 0 70px; }
+  .invite-img{ display: none; }
+
+  .invite-wrap{
+    padding: 0 22px;
+    justify-content: center;
+  }
+
+  .invite-text p{
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  /* DATE-LOCATION */
+  .date-location{
+    padding: 90px 0 70px;      /* чтобы дата/время были видны */
+  }
+
+  .date-location::before{
+    height: 130px;
+  }
+
+  .date-location .date,
+  .date-location .location,
+  .date-location .date-location-img{
+    padding: 0 22px;
+  }
+
+  .date{
+    margin-top: 0;
+    padding-bottom: 22px;
+  }
+
+  .date-line{
+    height: 70px;
+    width: 3px;
+  }
+
+  .date-col{ width: 44%; }
+
+  .date-col p{
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .date-location-img{
+    min-height: auto;
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 32px;   /* ✅ отступы сверху и снизу */
+  }
+
+  /* сидящий босс — НОРМАЛЬНЫЙ, не absolute */
+  .date-location-img img{
+    position: static;      /* ✅ возвращаем в поток */
+    transform: none;
+    width: 260px;          /* можно 240–280 подобрать */
+    max-width: 100%;
+    margin: 80px auto;
+    display: block;
+  }
+
+    .location-img{ display: none; }
+
+
+
+  .location{
+    margin-top: 16px;
+    min-height: auto;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .location-wrap{
+    padding-top: 0;     /* ✅ на мобилке лучше убрать */
+  }
+
+  .btn-map{
+    font-size: 20px;
+    padding: 12px 26px;
+    margin-top: 18px;
+  }
+
+  .hosts{
+    padding: 110px 0 90px;
+  }
+
+  .hosts::before{
+    height: 120px;
+  }
+
+  .hosts-inner{
+    padding: 0 22px;
+  }
+
+  .hosts-title{
+    font-size: 46px;
+  }
+
+  .hosts-names{
+    margin-top: 50px;
+   font-size: clamp(34px, 8vw, 54px); 
+
+  }
+
+  .hosts-divider{
+    margin-top: 40px;
+    gap: 18px;
+  }
+
+  .hosts-line{
+    width: 120px;
+  }
+
+  .hosts-star{
+    font-size: 30px;
+  }
+
+  .rsvp{
+    padding: 120px 0 110px;
+  }
+
+  .rsvp::before{
+    height: 130px;
+  }
+
+  .rsvp-inner{
+    padding: 0 22px;
+  }
+
+  .rsvp-label{
+    font-size: 18px;
+    margin: 14px 0 8px;
+  }
+
+  .rsvp-input,
+  .rsvp-textarea{
+    font-size: 18px;
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .rsvp-textarea{
+    min-height: 200px;
+  }
+
+  .rsvp-radio-row{
+    gap: 18px;
+  }
+
+  .rsvp-radio-text{
+    font-size: 18px;
+  }
+
+  .rsvp-dot{
+    width: 22px;
+    height: 22px;
+  }
+
+  .rsvp-dot::after{
+    width: 10px;
+    height: 10px;
+  }
+
+  .rsvp-btn{
+    font-size: 24px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    margin-top: 26px;
+  }
+
+    .footer{
+    padding: 130px 0 0;
+  }
+
+  .footer::before{
+    height: 140px;
+  }
+
+  .footer-inner{
+    padding: 0 22px;
+  }
+
+  .footer-title{
+    font-size: 52px;
+    margin-bottom: 40px;
+  }
+
+  .footer-img img{
+    width: min(360px, 100%);
+  }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <header class="hero">
+            <div class="hero-wrap">
+                <div class="hero-img">
+                    <img src="./assets/boss-top.png" alt="Boss Baby">
+                </div>
+
+                <div class="hero-text">
+                    <h1>Жантөре 1 жас</h1>
+                    <h2>Тұсаукесер</h2>
+                </div>
+            </div>
+        </header>
+    </div>
+    <section class="section-invite">
+        <div class="invite-wrap">
+            <div class="invite-text">
+                <p>
+                    Құрметті ағайын-туыс, қадірлі қонақтар! Сіздерді Жантөренің 1 жас, тұсаукесер тойына арналған ақ
+                    дастарханымыздың қадірлі қонағы болуға шақырамыз!
+                </p>
+            </div>
+
+            <div class="invite-img">
+                <img src="./assets/boss-mid.png" alt="Boss Baby">
+            </div>
+        </div>
+    </section>
+    <section class="date-location">
+        <div class="date">
+            <div class="date-col">
+                <p>Күні<br>21.02.2026<br>Сенбі</p>
+            </div>
+            <div class="date-line"></div>
+            <div class="date-col">
+                <p>Уақыты<br>17:00<br>Басталуы</p>
+            </div>
+        </div>
+
+        <div class="date-location-img">
+            <img src="./assets/boss-sit.png" alt="Boss Baby">
+        </div>
+        <div class="location">
+            <div class="location-img">
+                <img src="./assets/boss-run.png" alt="Boss Baby">
+            </div>
+            <div class="location-wrap">
+                <p>Астана қаласы<br />“Счастье” мейрамханасы<br />А. Пушкин көшесі 33</p>
+                <a href="https://go.2gis.com/F2Kly" class="btn-map" target="_blank">Картадан көру</a>
+            </div>
+        </div>
+    </section>
+    <section class="hosts">
+        <div class="hosts-inner">
+            <h3 class="hosts-title">Той иелері</h3>
+            <h2 class="hosts-names">Бақытхан&nbsp;&nbsp;Назерке</h2>
+
+            <div class="hosts-divider" aria-hidden="true">
+                <span class="hosts-line"></span>
+                <span class="hosts-star">✦</span>
+                <span class="hosts-line"></span>
+            </div>
+        </div>
+    </section>
+    <section class="rsvp" id="rsvp">
+        <div class="rsvp-inner">
+            <form class="rsvp-form"
+                action="https://docs.google.com/forms/d/e/1FAIpQLScIBWnWlY-U6ITweiVc3tLWWxUz8TWziZeQob8q7L2XwJqFRw/formResponse"
+                method="POST" target="hidden_iframe" id="rsvpForm">
+                <label class="rsvp-label" for="guestName">Сіздің атыңыз-жөніңіз*</label>
+                <input id="guestName" class="rsvp-input" name="entry.340243243" required placeholder="Name"
+                    autocomplete="name">
+
+                <div class="rsvp-label">Келесіз бе?</div>
+                <div class="rsvp-radio-row">
+                    <label class="rsvp-radio">
+                        <input type="radio" name="entry.2111191148" value="Иә, келеміз" required checked>
+                        <span class="rsvp-dot" aria-hidden="true"></span>
+                        <span class="rsvp-radio-text">Иә, келеміз</span>
+                    </label>
+
+                    <label class="rsvp-radio">
+                        <input type="radio" name="entry.2111191148" value="Өкінішке қарай, келе алмаймыз" required>
+                        <span class="rsvp-dot" aria-hidden="true"></span>
+                        <span class="rsvp-radio-text">Өкінішке қарай, келе алмаймыз</span>
+                    </label>
+                </div>
+
+                <label class="rsvp-label" for="phone">Телефон нөміріңіз</label>
+                <input id="phone" class="rsvp-input" name="entry.1054491107" placeholder="Phone number" inputmode="tel"
+                    autocomplete="tel">
+
+                <label class="rsvp-label" for="guests">Келетіндердің аты жөні</label>
+                <textarea id="guests" class="rsvp-textarea" name="entry.1308094632" placeholder="Message"></textarea>
+
+                <button class="rsvp-btn" type="submit">Жіберу</button>
+
+                <p class="rsvp-success" id="rsvpSuccess" hidden>Рахмет! Жауабыңыз қабылданды ✅</p>
+            </form>
+
+            <iframe name="hidden_iframe" class="rsvp-iframe"></iframe>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-inner">
+            <h2 class="footer-title">Кездескенше!</h2>
+
+            <div class="footer-img">
+                <img src="./assets/boss-end.png" alt="Boss Baby">
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('rsvpForm');
+            const success = document.getElementById('rsvpSuccess');
+            if (!form || !success) return;
+
+            form.addEventListener('submit', () => {
+                setTimeout(() => {
+                    success.hidden = false;
+                    form.reset();
+                    const firstRadio = form.querySelector('input[type="radio"]');
+                    if (firstRadio) firstRadio.checked = true;
+                }, 600);
+            });
+        });
+    </script>
+</body>
+
+</html>
